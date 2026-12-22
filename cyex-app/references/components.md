@@ -98,15 +98,18 @@ Backdrop `--overlay`, `--z-dialog`, grid-centred with 12px padding (or top-align
 ```css
 .toast { display: flex; align-items: flex-start; max-width: min(420px, 100vw - 28px);
   background: color-mix(in srgb, var(--elevated) 78%, transparent); backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: var(--radius);
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
   box-shadow: var(--shadow-pop); font-size: .85rem; }
-.toast.success { border-left-color: var(--green); }
-.toast.error { border-left-color: var(--red); }
+.toast.success { --tint: var(--green); }
+.toast.error { --tint: var(--red); }
+.toast:is(.success, .error) {
+  background: color-mix(in srgb, var(--tint) 18%, color-mix(in srgb, var(--elevated) 78%, transparent));
+  border-color: color-mix(in srgb, var(--tint) 45%, var(--border-strong)); }
 ```
 
-The left bar is the one bar of colour a toast gets. Text `10px 14px 10px 12px`; an action button in `--accent-text`/600 after a hairline. Lifetimes: info and success 3,5 s, errors 9 s, with an action ≥ 7 s; hover or focus holds it; at most 3 visible; a repeat bumps a `×N` count instead of stacking. Errors use `role="alert"`.
+The kind shows as a tint over the whole toast, never as a bar on one side. Text `10px 14px 10px 12px`; an action button in `--accent-text`/600 after a hairline. Lifetimes: info and success 3,5 s, errors 9 s, with an action ≥ 7 s; hover or focus holds it; at most 3 visible; a repeat bumps a `×N` count instead of stacking. Errors use `role="alert"`.
 
-Web tools: solid `--elevated`, radius 0, no blur, `padding: 12px 30px 14px 14px`, left bar `--border-strong` (red for errors), an 18px × at the top right, and a 3px bar draining over 3 s. Notices stack bottom right (`aria-live="polite"`), errors bottom left (`assertive`), 18px from the edges.
+Web tools: solid `--elevated`, radius 0, no blur, `padding: 12px 30px 14px 14px`, a 1px `--border-strong` border all round (errors: the red tint), an 18px × at the top right, and a 3px bar draining over 3 s. Notices stack bottom right (`aria-live="polite"`), errors bottom left (`assertive`), 18px from the edges.
 
 ## Panel card
 
@@ -135,8 +138,8 @@ Flex row, gap 12, `12px 16px`, `--surface`, hairline border. Stats as a `.label`
 ```css
 .row { padding: 6px 14px; line-height: 1.55; border-bottom: 1px solid var(--row-alt); }
 .row.alt { background: var(--row-alt); }
-.row:hover { background: var(--row-hover); box-shadow: inset 2px 0 0 var(--border-strong); }
-.row.target { box-shadow: inset 3px 0 0 var(--accent); } /* a permalink: a rail, not a wash */
+.row:hover { background: var(--row-hover); }
+.row.target { background: var(--accent-dim); } /* a permalink: a tint, never a rail */
 ```
 
 Order in a chat row: timestamp (mono, `--dim`), badges (16px, radius 3), name (700, the user's colour nudged to ≥ 3:1), text. Emotes `height: 1.9em; vertical-align: middle`. System rows: .79rem text in the event colour over a 7% tint, with a 13px stroke icon per kind (timeout yellow, ban red, sub green, gift pink, raid cyan, bits purple, milestone gold). No emoji.

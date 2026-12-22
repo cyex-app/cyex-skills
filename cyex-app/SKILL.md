@@ -34,8 +34,8 @@ Everything else (palette, type families, radius of controls, motion, focus, voic
 1. **One flat page colour.** No gradients, no glow, no backdrop blur (the toast is the one exception in the desktop app), no translucent white surfaces.
 2. **Height is a colour step, not a shadow.** `--bg` → `--surface` → `--elevated` → `--elevated-2`. Only floating things (popover, menu, tooltip, toast, dialog) get a shadow, and only `--shadow-pop` or `--shadow-dialog`.
 3. **3px corners on controls** (buttons, fields, menus, popovers, chips). Cards are 3px in the app and square in web tools. 50% only for avatars, dots and knobs. 999px only for switch tracks and count badges. Never pill buttons.
-4. **Hairlines for structure**: 1px `--border` between things, 1px `--border-strong` around controls and floating surfaces. Rails (a selected or highlighted row) are `box-shadow: inset 2-3px 0 0`, not borders.
-5. **The accent is for state**: the primary button, the selected option (`--accent-dim` + `--accent-text`), a focused field's border, progress fills, links. Chips, badges and section headers are neutral. Live is green.
+4. **Hairlines for structure**: 1px `--border` between things, 1px `--border-strong` around controls and floating surfaces. Hairlines never mark a selection.
+5. **The accent is for state**: the primary button, the selected option (always a fill, `--accent-dim` + `--accent-text`, never a bar, edge or underline: see Selection in `cyex-design`), a focused field's border, progress fills, links. Chips, badges and section headers are neutral. Live is green.
 6. **Focus is a 2px ring in `--focus-ring` (the text colour)**, offset 2px; inset (`-2px`) inside lists and menus. Keyboard focus never looks like hover.
 7. **Press feedback is instant**: `:active { opacity: .6; transition: none }` on icon buttons and links. Feedback on press, not release.
 8. **Every icon-only button has a tooltip** with its label (and an optional one-line hint, which users can turn off) and the same text as `aria-label`.
@@ -80,12 +80,13 @@ Entrances: popover from `translateY(-4px) scale(.98)`, toast from `translateY(-8
 - **Window chrome** (desktop): 38px bar on `--page`, bottom hairline, drag region on empty space, 44px-wide window controls; close turns `--danger-solid` on hover. Pop-outs get a 28px frame (pin, fullscreen, close; no minimise); pop-ups a 26px slim header with a round 18px ×.
 - **Panels**: `--surface` cards with a 34px header (title .8rem/700, tools on the right, bottom hairline), 10px body padding, `container-type: inline-size` and a narrow layout below 320px.
 - **Settings**: rows of label + hint on the left and control on the right, `11px 0` padding, bottom hairline; max width 760px.
-- **Lists**: rows `6px 14px`, `--row-alt` striping assigned on insert (not `:nth-child`), `--row-hover` on hover with a 2px `--border-strong` inset rail.
-- **Header (web tools)**: sticky, flat `--bg`, bottom hairline, max 1520px, `13px 20px` padding: mark + wordmark, uppercase nav links with a 2px accent underline that scales in, then settings, theme toggle, platform switch on the right.
+- **Lists**: rows `6px 14px`, `--row-alt` striping assigned on insert (not `:nth-child`), `--row-hover` on hover, no rail.
+- **Header (web tools)**: sticky, flat `--bg`, bottom hairline, max 1520px, `13px 20px` padding: mark + wordmark, uppercase nav links, the current one filled with `--surface-hover` in `--text` (no underline), then settings, theme toggle, platform switch on the right.
 - **Empty states**: centred, `--dim`, a 28px icon above one short sentence; or inline with a 20px icon.
 
 ## Don't
 
+- Bars, edges, rails or underlines on anything selected, active or highlighted, on any side, in any colour.
 - Gradients, glows (except the live dot), glass, translucent surfaces, coloured section backgrounds.
 - Accent on chips, badges, headers or the focus ring; accent text in light Kick.
 - Pill buttons, rounded cards above 3px, mixed radii in one view.

@@ -23,7 +23,8 @@ When a project's own `CLAUDE.md` is more specific than these skills, follow the 
 4. **The mark** is three square bars; only the middle one takes the accent. No glow, no rounding, no skew. See [references/brand.md](references/brand.md).
 5. **Numbers and dates** follow the owner's rule: `1.000.000`, `1,5 MB`, `1,2K`, `2026/10/23`, 24-hour time.
 6. **Copy** reads like a person wrote it: sentence case, short, concrete, no emoji, no exclamation marks, no hype. See [references/voice.md](references/voice.md).
-7. **Every motion has a reduced-motion branch**, every colour pair meets WCAG AA, and nothing depends on a third-party request to render the first screen.
+7. **Selections are a fill, never a bar.** No edge, stripe, rail or underline on or around anything picked. See [Selection](#selection-strict).
+8. **Every motion has a reduced-motion branch**, every colour pair meets WCAG AA, and nothing depends on a third-party request to render the first screen.
 
 ## Brand names
 
@@ -78,6 +79,33 @@ html { scrollbar-gutter: stable; } /* pages with and without a scrollbar centre 
 - Hit targets at least 32px in the app, 40px on the web. Icon-only buttons get an `aria-label` (and a tooltip in the app).
 - Never convey state by colour alone: the toggle has an "on" tick, toasts have a text lead, the live dot has a label.
 
+## Selection (strict)
+
+A standing rule for **every** project, app and website. It overrides any example, starter page or existing code that shows something else, in any cyex skill.
+
+**Never** mark something as selected, active, current, open or highlighted with a bar, edge, stripe, rail or underline, on any side, in any colour, neutral ones included. That covers buttons, tabs, segmented controls, switches, menu items, nav links, list rows, cards, banners and toasts. Banned ways to draw it:
+
+- `box-shadow: inset 0 -2px …`, `inset 2px 0 0 …` or any other inset shadow with an offset. On rounded corners it wraps around the button, which looks worst of all.
+- `border-bottom`, `border-left`, `border-top` or `border-right` that is thicker or coloured on one side.
+- `text-decoration: underline` as the "on" state.
+- A `::before` / `::after` strip, a sliding tab indicator, a line that scales in.
+
+**Always** use the fill the app already has:
+
+| What | Selected look |
+|---|---|
+| Option in a segmented control, tab, menu or list | `background: var(--accent-dim); color: var(--accent-text)` |
+| The same where the accent would be too loud | `background: var(--surface-hover); color: var(--text)` |
+| Segmented control in light | raised `--elevated` pick with an even 1px ring all the way round |
+| Nav link, docs index entry | `background: var(--surface-hover); color: var(--text)`, weight 600 |
+| Switch | the track fills with `--accent`, the knob moves |
+| Highlighted row, banner, toast | a light tint of its colour over the whole surface; a small dot or icon if it needs more |
+
+- Use the project's own component first (cyex deck: `Segmented`, `Toggle`, `Select`, `IconButton`). Don't style a selected state by hand when one exists.
+- State must not rest on colour alone: the fill differs in brightness from its neighbours, and `aria-pressed` / `aria-checked` / `aria-selected` / `aria-current` is set. Under `forced-colors` use `Highlight` / `HighlightText`.
+- Still fine: an even ring on all four sides, the focus ring, hairlines that separate areas, underlined links in running text, the neutral rail of a quoted message, progress bars, and drop markers while dragging.
+- **Look at a screenshot of every selected state before reporting UI work done**, and search the new CSS for the banned forms above.
+
 ## Icons
 
 - Line icons on a 24 grid, `stroke="currentColor"`, `fill="none"`, round caps and joins. Lucide paths are the source (ISC licence); stroke 1.8 in the app, 1.6-1.75 on the web.
@@ -95,5 +123,6 @@ html { scrollbar-gutter: stable; } /* pages with and without a scrollbar centre 
 - [ ] Only tokens, no stray hex values, radii, durations or font sizes outside the token file.
 - [ ] Checked in both themes, and with reduced motion on.
 - [ ] Accent used only for primary action, mark, links, selection.
+- [ ] Nothing selected, active or highlighted has a bar, edge or underline; checked in a screenshot.
 - [ ] Copy passes [references/voice.md](references/voice.md): sentence case, numbers and dates in cyex format, no emoji.
 - [ ] Tested in a browser (or the app) before reporting it done.
